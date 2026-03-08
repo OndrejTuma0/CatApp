@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CatApp.ViewModels"
+             x:Class="CatApp.Views.CatDetailPage"
+             x:DataType="vm:CatDetailViewModel"
+             Title="{Binding Cat.Name}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Delete"
+                     Command="{Binding DeleteCommand}"
+                     Order="Primary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}"
+                               HeightRequest="60"
+                               Margin="0,40,0,0" />
+
+            <VerticalStackLayout IsVisible="{Binding IsNotBusy}"
+                                  Spacing="0">
+
+                <!-- image -->
+                <Image Source="{Binding Cat.ImageUrl}"
+                       Aspect="AspectFill"
+                       HeightRequest="260"
+                       BackgroundColor="{StaticResource Gray200}">
+                    <Image.Triggers>
+                        <DataTrigger TargetType="Image"
+                                     Binding="{Binding Cat.ImageUrl}"
+                                     Value="">
+                            <Setter Property="Source" Value="cat_placeholder.png" />
+                        </DataTrigger>
+                    </Image.Triggers>
+                </Image>
+
+                <!-- details -->
+                <VerticalStackLayout Padding="20,20,20,40" Spacing="20">
+
+                    <!-- name a origin -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Cat.Name}"
+                               FontSize="28"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding Cat.Origin}"
+                               FontSize="15"
+                               TextColor="{StaticResource Secondary}" />
+                    </VerticalStackLayout>
+
+                    <!-- custom badge -->
+                    <Border BackgroundColor="{StaticResource Tertiary}"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="10,4"
+                            HorizontalOptions="Start"
+                            IsVisible="{Binding Cat.IsCustom}">
+                        <Label Text="Custom"
+                               TextColor="White"
+                               FontSize="12"
+                               FontAttributes="Bold" />
+                    </Border>
+
+                    <!-- description -->
+                    <VerticalStackLayout Spacing="6"
+                                         IsVisible="{Binding Cat.Description, Converter={StaticResource StringNotEmptyConverter}}">
+                        <Label Text="About"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding Cat.Description}"
+                               FontSize="14"
+                               LineHeight="1.4" />
+                    </VerticalStackLayout>
+
+                    <!-- facts -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Quick Facts"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+
+                            <Border Grid.Row="0" Grid.Column="0" StrokeShape="RoundRectangle 10" Padding="12,10" BackgroundColor="{StaticResource Gray600}" Stroke="Transparent">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Life Span" FontSize="11" TextColor="{StaticResource Secondary}" />
+                                    <Label Text="{Binding Cat.LifeSpan, StringFormat='{0} years'}" FontSize="14" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="0" Grid.Column="1" StrokeShape="RoundRectangle 10" Padding="12,10" BackgroundColor="{StaticResource Gray600}" Stroke="Transparent">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Weight" FontSize="11" TextColor="{StaticResource Secondary}" />
+                                    <Label Text="{Binding Cat.WeightMetric, StringFormat='{0} kg'}" FontSize="14" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" StrokeShape="RoundRectangle 10" Padding="12,10" BackgroundColor="{StaticResource Gray600}" Stroke="Transparent">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Intelligence" FontSize="11" TextColor="{StaticResource Secondary}" />
+                                    <Label Text="{Binding Cat.Intelligence, StringFormat='{0}/5'}" FontSize="14" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1" StrokeShape="RoundRectangle 10" Padding="12,10" BackgroundColor="{StaticResource Gray600}" Stroke="Transparent">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Affection" FontSize="11" TextColor="{StaticResource Secondary}" />
+                                    <Label Text="{Binding Cat.AffectionLevel, StringFormat='{0}/5'}" FontSize="14" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" StrokeShape="RoundRectangle 10" Padding="12,10" BackgroundColor="{StaticResource Gray600}" Stroke="Transparent">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Energy Level" FontSize="11" TextColor="{StaticResource Secondary}" />
+                                    <Label Text="{Binding Cat.EnergyLevel, StringFormat='{0}/5'}" FontSize="14" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- temperament -->
+                    <VerticalStackLayout Spacing="6"
+                                         IsVisible="{Binding Cat.Temperament, Converter={StaticResource StringNotEmptyConverter}}">
+                        <Label Text="Temperament"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding Cat.Temperament}"
+                               FontSize="14"
+                               TextColor="{StaticResource Secondary}" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

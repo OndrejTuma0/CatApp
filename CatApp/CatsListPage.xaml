@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CatApp.ViewModels"
+             xmlns:models="clr-namespace:CatApp.Models"
+             x:Class="CatApp.Views.CatsListPage"
+             x:DataType="vm:CatsListViewModel"
+             Title="Cat Breeds">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+"
+                     Command="{Binding AddCatCommand}"
+                     Order="Primary"
+                     Priority="0" />
+        <ToolbarItem Text="Sync"
+                     Command="{Binding FetchFromApiCommand}"
+                     Order="Primary"
+                     Priority="1" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <ActivityIndicator Grid.Row="0"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource Primary}"
+                           HeightRequest="40"
+                           Margin="0,8,0,0" />
+
+        <Label Grid.Row="1"
+               Text="{Binding StatusMessage}"
+               IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmptyConverter}}"
+               HorizontalTextAlignment="Center"
+               TextColor="{StaticResource Primary}"
+               FontSize="13"
+               Margin="16,4" />
+
+        <RefreshView Grid.Row="2"
+                     Command="{Binding RefreshCommand}"
+                     IsRefreshing="{Binding IsRefreshing}">
+
+            <CollectionView ItemsSource="{Binding Cats}"
+                            SelectionMode="Single"
+                            x:Name="CatsCollection"
+                            SelectionChanged="OnCatSelected">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center"
+                                         VerticalOptions="Center"
+                                         Spacing="12"
+                                         Padding="32">
+                        <Label Text="No cats yet!"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                        <Label Text="Click Sync to load breeds from TheCatAPI,&#10;or tap + to add your own."
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{StaticResource Secondary}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Cat">
+                        <Grid Padding="16,8"
+                              ColumnDefinitions="72,*"
+                              ColumnSpacing="12">
+
+                            <!-- image -->
+                            <Border Grid.Column="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    Stroke="Transparent"
+                                    HeightRequest="68"
+                                    WidthRequest="68">
+                                <Image Source="{Binding ImageUrl}"
+                                       Aspect="AspectFill"
+                                       HeightRequest="68"
+                                       WidthRequest="68">
+                                    <Image.Triggers>
+                                        <DataTrigger TargetType="Image"
+                                                     Binding="{Binding ImageUrl}"
+                                                     Value="">
+                                            <Setter Property="Source" Value="cat_placeholder.png" />
+                                        </DataTrigger>
+                                    </Image.Triggers>
+                                </Image>
+                            </Border>
+
+                            <!-- info -->
+                            <VerticalStackLayout Grid.Column="1"
+                                                  VerticalOptions="Center"
+                                                  Spacing="4">
+                                <Label Text="{Binding Name}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Origin}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource Secondary}"
+                                       IsVisible="{Binding Origin, Converter={StaticResource StringNotEmptyConverter}}" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="Custom"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Tertiary}"
+                                           IsVisible="{Binding IsCustom}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

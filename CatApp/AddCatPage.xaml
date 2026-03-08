@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CatApp.ViewModels"
+             x:Class="CatApp.Views.AddCatPage"
+             x:DataType="vm:AddCatViewModel"
+             Title="Add New Cat">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Create a Custom Cat Breed"
+                   FontSize="20"
+                   FontAttributes="Bold" />
+
+            <Label Text="This cat will be saved locally and won't sync to any API."
+                   FontSize="13"
+                   TextColor="{StaticResource Secondary}" />
+
+            <!-- name -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Name *" FontAttributes="Bold" FontSize="14" />
+                <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="0">
+                    <Entry Placeholder="e.g. Fluff"
+                           Text="{Binding Name}"
+                           Margin="12,0" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- origin -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Origin" FontAttributes="Bold" FontSize="14" />
+                <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="0">
+                    <Entry Placeholder="e.g. United Kingdom"
+                           Text="{Binding Origin}"
+                           Margin="12,0" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- image -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Image URL" FontAttributes="Bold" FontSize="14" />
+                <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="0">
+                    <Entry Placeholder="https://..."
+                           Text="{Binding ImageUrl}"
+                           Keyboard="Url"
+                           Margin="12,0" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- description -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Description" FontAttributes="Bold" FontSize="14" />
+                <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="8">
+                    <Editor Placeholder="Describe this cat breed..."
+                            Text="{Binding Description}"
+                            HeightRequest="100"
+                            AutoSize="TextChanges" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- temperament -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Temperament" FontAttributes="Bold" FontSize="14" />
+                <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="0">
+                    <Entry Placeholder="e.g. Playful, Gentle, Curious"
+                           Text="{Binding Temperament}"
+                           Margin="12,0" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- life span, weight -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="Life Span (years)" FontAttributes="Bold" FontSize="14" />
+                    <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="0">
+                        <Entry Placeholder="e.g. 12-15"
+                               Text="{Binding LifeSpan}"
+                               Keyboard="Default"
+                               Margin="12,0" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Weight (kg)" FontAttributes="Bold" FontSize="14" />
+                    <Border StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}" Padding="0">
+                        <Entry Placeholder="e.g. 3-5"
+                               Text="{Binding WeightMetric}"
+                               Keyboard="Default"
+                               Margin="12,0" />
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- ratings -->
+            <Label Text="Ratings (1 – 5)" FontAttributes="Bold" FontSize="16" Margin="0,8,0,0" />
+
+            <!-- intelligence -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding Intelligence, StringFormat='Intelligence: {0}'}" FontSize="14" />
+                <Slider Minimum="1" Maximum="5"
+                        Value="{Binding Intelligence}"
+                        ThumbColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+
+            <!-- affection -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding AffectionLevel, StringFormat='Affection Level: {0}'}" FontSize="14" />
+                <Slider Minimum="1" Maximum="5"
+                        Value="{Binding AffectionLevel}"
+                        ThumbColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+
+            <!-- energy -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="{Binding EnergyLevel, StringFormat='Energy Level: {0}'}" FontSize="14" />
+                <Slider Minimum="1" Maximum="5"
+                        Value="{Binding EnergyLevel}"
+                        ThumbColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+
+            <!-- save button -->
+            <Button Text="Save Cat"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="52"
+                    Margin="0,16,0,0" />
+
+            <Button Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Secondary}"
+                    BorderWidth="0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
