@@ -3,11 +3,7 @@
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:views="clr-namespace:CatApp.Views"
        x:Class="CatApp.AppShell"
-       Shell.NavBarHasShadow="True"
-       BackgroundColor="#121212"
-       Shell.BackgroundColor="#1C1C1C"
-       Shell.ForegroundColor="#E8650A"
-       Shell.TitleColor="#FFFFFF">
+       Shell.NavBarHasShadow="True">
 
     <ShellContent Title="Cats"
                   ContentTemplate="{DataTemplate views:CatsListPage}"

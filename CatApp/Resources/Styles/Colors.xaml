@@ -13,7 +13,7 @@
 
     <Color x:Key="White">#1C1C1C</Color>
     <Color x:Key="Black">#F5F5F5</Color>
-    <Color x:Key="Magenta">#D600AA</Color>
+    <Color x:Key="Magenta">#FF00FF</Color>
     <Color x:Key="MidnightBlue">#190649</Color>
     <Color x:Key="OffBlack">#1F1F1F</Color>
 
